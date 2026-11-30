@@ -24,8 +24,8 @@ import sophena.utils.Temperature;
 ///   `ConsumerLoadCurve`; the dynamic part is smoothed according to the
 ///   simultaneity and smoothing factors of the heat net (see `Smoothing`)
 /// - the heat losses of the heat net (`getNetLoadCurve`)
-/// - the heat demand for heating the fermenters of biogas plants that are
-///   used as producers in the project (see `fermenterDemands`)
+/// - the heat demand for heating the fermenters of possible biogas plants that
+///    are used as producers in the project (see `fermenterDemands`)
 ///
 /// The interruption of the heat net (e.g. in summer) sets all parts of the load
 /// to 0 in the interrupted period. The arrays of this record are shared and

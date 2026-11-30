@@ -24,7 +24,9 @@ public final class FermenterSimulation {
 	private final double ratedPowerKW;
 
 	private FermenterSimulation(
-		BiogasPlant plant, WeatherStation station, FermenterNetwork network,
+		BiogasPlant plant,
+		WeatherStation station,
+		FermenterNetwork network,
 		double ratedPowerKW
 	) {
 		this.plant = plant;
