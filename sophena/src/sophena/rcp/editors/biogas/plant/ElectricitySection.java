@@ -7,11 +7,7 @@ import org.openlca.commons.Strings;
 import sophena.model.biogas.BiogasPlant;
 import sophena.model.biogas.ElectricityPriceCurve;
 import sophena.rcp.app.App;
-import sophena.rcp.app.Icon;
 import sophena.rcp.editors.biogas.charts.ElectricityChart;
-import sophena.rcp.help.H;
-import sophena.rcp.help.HelpBox;
-import sophena.rcp.utils.Actions;
 import sophena.rcp.utils.EntityCombo;
 import sophena.rcp.utils.UI;
 
@@ -33,9 +29,7 @@ class ElectricitySection {
 
 	void create(Composite body, FormToolkit tk) {
 		var section = UI.section(body, tk, "Strompreise & Laufzeit");
-		var info = Actions.create("Erläuterung", Icon.INFO_16.des(), () ->
-			HelpBox.show("Strompreise & Laufzeit", H.ElectricityPriceChartInfo));
-		Actions.bind(section, info);
+		ElectricityChart.addInfoTo(section);
 		var comp = UI.sectionClient(section, tk);
 		UI.gridLayout(comp, 1);
 

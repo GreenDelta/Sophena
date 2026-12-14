@@ -14,6 +14,7 @@ import org.eclipse.ui.forms.editor.FormPage;
 import sophena.calc.biogas.BiogasResult;
 import sophena.rcp.colors.Colors;
 import sophena.rcp.editors.biogas.charts.BiogasStorageChart;
+import sophena.rcp.editors.biogas.charts.ElectricityChart;
 import sophena.rcp.utils.Tables;
 import sophena.rcp.utils.UI;
 import sophena.utils.Num;
@@ -47,6 +48,15 @@ class OverviewPage extends FormPage {
 
 		var items = makeItems();
 		table.setInput(items);
+
+		// the electricity prices and the run times of the plant
+		var result = editor.result();
+		var elSection = UI.section(body, tk, "Strompreise & Laufzeit");
+		ElectricityChart.addInfoTo(elSection);
+		var elComp = UI.sectionClient(elSection, tk);
+		UI.gridLayout(elComp, 1);
+		var elChart = new ElectricityChart(elComp);
+		elChart.setInput(result.plant(), result.runtime());
 
 		// the fill level of the gas storage over the year
 		var chartSection = UI.section(body, tk, "Gasspeicherfüllstand");

@@ -4,13 +4,18 @@ import org.eclipse.nebula.visualization.xygraph.dataprovider.CircularBufferDataP
 import org.eclipse.nebula.visualization.xygraph.figures.Trace;
 import org.eclipse.nebula.visualization.xygraph.figures.XYGraph;
 import org.eclipse.swt.widgets.Composite;
+import org.eclipse.ui.forms.widgets.Section;
 
 import sophena.calc.biogas.BiogasPlants;
 import sophena.calc.biogas.runtime.BiogasRuntimeResult;
 import sophena.model.Stats;
 import sophena.model.biogas.BiogasPlant;
+import sophena.rcp.app.Icon;
 import sophena.rcp.charts.Charts;
 import sophena.rcp.colors.Colors;
+import sophena.rcp.help.H;
+import sophena.rcp.help.HelpBox;
+import sophena.rcp.utils.Actions;
 
 public class ElectricityChart {
 
@@ -60,6 +65,14 @@ public class ElectricityChart {
 		var zeroTrace = Charts.lineTraceOf(
 			graph, "zeros", Colors.of("#d3d3d3"), zeros);
 		zeroTrace.setTraceType(Trace.TraceType.STEP_VERTICALLY);
+	}
+
+	/// Adds an info button to the header of the given section that explains
+	/// the colors of the chart and how to zoom into it.
+	public static void addInfoTo(Section section) {
+		var info = Actions.create("Erläuterung", Icon.INFO_16.des(), () ->
+			HelpBox.show(section.getText(), H.ElectricityPriceChartInfo));
+		Actions.bind(section, info);
 	}
 
 	public void setInput(BiogasPlant plant, BiogasRuntimeResult r) {
