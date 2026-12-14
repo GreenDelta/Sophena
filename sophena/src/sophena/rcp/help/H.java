@@ -16,6 +16,7 @@ public class H extends NLS {
 	public static String DemandElectricityMixInfo;
 	public static String DirectMarketerShareInfo;
 	public static String ElectricityDemandShare;
+	public static String ElectricityPriceChartInfo;
 	public static String ElectricityPriceInfo;
 	public static String ElectricityRevenues;
 	public static String EligibleQuarterHoursInfo;

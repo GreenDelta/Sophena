@@ -4,7 +4,6 @@ import org.apache.poi.ss.usermodel.Sheet;
 
 import sophena.calc.biogas.BiogasPlants;
 import sophena.calc.biogas.BiogasResult;
-import sophena.calc.biogas.runtime.BiogasAlgorithm;
 import sophena.model.biogas.MarketPriceLimit;
 
 /// Writes the parameters of the biogas plant that are needed to retrace the
@@ -44,8 +43,6 @@ class PlantSheet {
 		w.text("Strompreiskurve", plant.electricityPrices != null
 			? plant.electricityPrices.name
 			: "keine");
-		w.text("Berechnungsverfahren der Laufzeiten",
-			BiogasAlgorithm.DEFAULT.label());
 	}
 
 	private void chp() {
