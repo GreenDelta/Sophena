@@ -280,10 +280,17 @@ public class BiogasCostCalculator {
 	/// heating the fermenter and for unused heat are subtracted from the
 	/// generated heat.
 	private double sellableHeat() {
+		return sellableHeatOf(plant, generatedHeat());
+	}
+
+	/// The heat in kWh/a that the given plant can sell from the given
+	/// generated heat: the shares for heating the fermenter and for unused heat
+	/// of the plant settings are subtracted, see `sellableHeat()`.
+	public static double sellableHeatOf(BiogasPlant plant, double generatedHeat) {
 		double share = Math.min(1,
 			heatShare(plant.settings.fermenterHeatShare)
 				+ heatShare(plant.settings.unusedHeatShare));
-		return generatedHeat() * (1 - share);
+		return generatedHeat * (1 - share);
 	}
 
 	/// Converts a percentage value to a fraction and clamps it to 0..100 %.

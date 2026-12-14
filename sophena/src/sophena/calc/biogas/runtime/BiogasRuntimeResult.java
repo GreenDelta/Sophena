@@ -128,6 +128,20 @@ public record BiogasRuntimeResult(
 		return isFullLoad(runFlags, hour) || rampsAt(hour) > 0;
 	}
 
+	/// The share of the CHP power with which the plant runs in the given hour:
+	/// 1 under full load, 1/8 per ramp, and 0 otherwise. Multiplied with the
+	/// electric or thermal power of the CHP, this gives the electricity or heat
+	/// that is generated in that hour; the heat losses are not subtracted.
+	public double loadFactorAt(int hour) {
+		return loadFactorOf(runFlags, hour);
+	}
+
+	private static double loadFactorOf(boolean[] runFlags, int hour) {
+		return isFullLoad(runFlags, hour)
+			? 1
+			: rampsAt(runFlags, hour) / 8.0;
+	}
+
 	private static int rampsAt(boolean[] runFlags, int hour) {
 		if (hour < 0 || hour >= runFlags.length || runFlags[hour])
 			return 0;
@@ -155,9 +169,7 @@ public record BiogasRuntimeResult(
 			return 0;
 		double sum = 0;
 		for (int h = 0; h < runFlags.length; h++) {
-			sum += runFlags[h]
-				? power
-				: rampsAt(runFlags, h) * power / 8;
+			sum += loadFactorOf(runFlags, h) * power;
 		}
 		return sum;
 	}
@@ -180,9 +192,7 @@ public record BiogasRuntimeResult(
 
 		int n = runFlags.length;
 		for (int h = 0; h < n; h++) {
-			double hourPower = runFlags[h]
-				? power
-				: rampsAt(runFlags, h) * power / 8;
+			double hourPower = loadFactorOf(runFlags, h) * power;
 			if (hourPower > 0) {
 				profile.maxPower[h] = hourPower;
 				profile.temperaturLevel[h] = temperature;
